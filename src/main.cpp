@@ -75,12 +75,10 @@ int main(int argc, char ** argv)
 int yearsOld(tm* inputTgl, tm* currentTgl)
 {
     int jarakTahun = currentTgl->tm_year - inputTgl->tm_year;
-
     if (currentTgl->tm_mon < inputTgl->tm_mon || (currentTgl->tm_mon == inputTgl->tm_mon && currentTgl->tm_mday < inputTgl->tm_mday))
     {
         jarakTahun = jarakTahun - 1;
     }
-
     return jarakTahun;
 }
 //*********************************************************************************************************************
@@ -89,14 +87,11 @@ int monthsOld(tm* inputTgl, tm* currentTgl)
 {
     int jarakTahun = currentTgl->tm_year - inputTgl->tm_year;
     int jarakBulan = currentTgl->tm_mon - inputTgl->tm_mon;
-
     int banyakBulan = jarakTahun * 12 + jarakBulan;
-
     if (currentTgl->tm_mday < inputTgl->tm_mday)
     {
         banyakBulan = banyakBulan - 1;
     }
-
     return banyakBulan;
 }
 //*********************************************************************************************************************
@@ -104,11 +99,8 @@ int monthsOld(tm* inputTgl, tm* currentTgl)
 string dayOfDate(tm* inputTgl)
 {
     tm temp = *inputTgl;
-
     mktime(&temp);
-
     string hari[] = {"Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
-
     return hari[temp.tm_wday];
 }
 //*********************************************************************************************************************
